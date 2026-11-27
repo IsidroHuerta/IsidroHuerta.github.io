@@ -906,3 +906,11 @@ body.acceso { background: #fff; }
 .historia.claro .h-barras i { background: #14182a; }
 .historia.claro .h-pausa { background: rgba(20, 24, 42, .1); color: #14182a; }
 .historia.claro .h-cta { background: var(--navy); color: #fff; }
+
+/* Integrante sin fotografía todavía: iniciales sobre navy */
+.member .ph.inicial { display: grid; place-items: center; background: var(--navy); }
+.member .ph.inicial span { font: 500 clamp(56px, 7vw, 96px)/1 var(--display); font-variation-settings: "wdth" 112; color: var(--gold); letter-spacing: .02em; }
+.hero h1 { max-width: 24ch; }
+.hero h1 em { font-style: italic; color: var(--gold-hi); }
+@media (min-width: 1100px) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } .join-card { grid-column: auto; } }
+@media (max-width: 720px) { .hero { min-height: 100dvh; } .hero-in { padding-top: calc(var(--nav-h) + 64px); padding-bottom: 32vh; } }

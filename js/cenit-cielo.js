@@ -29,8 +29,8 @@
   function geometria(w, h, o) {
     var cel = w < 720;
     var sx = w * (o.cimaX != null ? o.cimaX : .5);
-    var sy = h * (o.cimaY != null ? o.cimaY : (cel ? .6 : .665));
-    var base = h * (cel ? .86 : .93);
+    var sy = h * (o.cimaY != null ? o.cimaY : (cel ? .7 : .665));
+    var base = h * (cel ? .9 : .93);
     return { cel: cel, sx: sx, sy: sy, base: base, zx: sx, zy: h * (o.cenitY != null ? o.cenitY : (cel ? .14 : .13)),
              ancho: Math.max(220, w * (cel ? .55 : .24)) };
   }
