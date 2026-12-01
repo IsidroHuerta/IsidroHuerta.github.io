@@ -7,11 +7,32 @@ import json, os, re, sys
 BASE = sys.argv[1]
 
 
+# Errores de dedo del original, corregidos con autorización. Solo ortografía y puntuación;
+# se aplican igual al texto publicado y al original, así la verificación sigue siendo exacta.
+CORRECCIONES = {
+    'actitud-positiva-32924185': [('hacer par lograr', 'hacer para lograr'), ('Primero pasos', 'Primeros pasos'), ('misión ,', 'misión,'), ('es…amor', 'es… amor')],
+    'comunicacin-no-verbal-en-una-entrevista': [('los hacer en forma', 'los hace en forma'), ('cuello,,', 'cuello,'), ('dedos ,', 'dedos,')],
+    'cuntas-inteligencias-hay': [('Orientación von mapas', 'Orientación con mapas'), ('En este estrado', 'En este estado'), ('interpretación,recordar', 'interpretación, recordar'),
+                                 ('deportes,habilidades', 'deportes, habilidades'), ('en si con los', 'en sí con los'), ('que si se podían', 'que sí se podían')],
+    'el-botn-azl': [('terminado , ya', 'terminado, ya')],
+    'el-factor-jarrito-de-tlaquepaqu-e': [('El continuó', 'Él continuó'), ('está consiente', 'está consciente'), ('“Porqué me preguntas', '“Por qué me preguntas'), ('una atmosfera', 'una atmósfera'),
+                                          ('sobretodo la', 'sobre todo la'), ('3.- el ejecutivo', '3.- El ejecutivo'), ('para poder recibir un buen servicio.', 'para poder recibir un buen servicio?')],
+    'empoderamiento-32818528': [('más esplendida', 'más espléndida')],
+    'te-vendes-o-te-dejas-comprar': [('¿Te Vendes', '¿Te vendes'), ('nuestro movimientos', 'nuestros movimientos')],
+}
+
+
+def corrige(nombre, t):
+    for a, b in CORRECCIONES.get(nombre, []):
+        t = t.replace(a, b)
+    return t
+
+
 def fuente(nombre):
     pars = {}
     for linea in open(os.path.join(BASE, 'fuentes', nombre + '.txt'), encoding='utf-8'):
         n, t = linea.rstrip('\n').split('| ', 1)
-        pars[int(n)] = t
+        pars[int(n)] = corrige(nombre, t)
     return pars
 
 
@@ -163,7 +184,7 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(BASE, 'docs'), exist_ok=True)
     ok = True
     for d in DOCS:
-        pub, ori = verificar(d, ' '.join(T[claves[d['slug']]]))
+        pub, ori = verificar(d, corrige(claves[d['slug']], ' '.join(' '.join(T[claves[d['slug']]]).split())))
         # se ignoran solo las viñetas de guion que el diseño convierte en viñeta gráfica
         pub2 = [w for w in pub if w not in '-–']; ori2 = [w for w in ori if w not in '-–']
         if pub2 != ori2:
