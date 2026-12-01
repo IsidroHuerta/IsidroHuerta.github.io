@@ -22,6 +22,10 @@ tarjeta = f'''
 # Va justo después de la primera tarjeta (la destacada)
 m = re.search(r'<a class="cat-card[^"]*".*?</a>', s, flags=re.S)
 s = s[:m.end()] + tarjeta + s[m.end():]
+# Un botón de filtro por cada tema que tenga al menos una tarjeta, en orden alfabético
+temas = sorted(set(re.findall(r'<a class="cat-card[^"]*" href="[^"]*" data-tema="([^"]+)"', s)))
+chips = ''.join(f'\n          <a class="chip" href="/presentaciones/?tema={t}" data-tema="{t}" aria-pressed="false">{t}</a>' for t in temas)
+s = re.sub(r'(<a class="chip" href="/presentaciones/" data-tema="" aria-pressed="true">Todas</a>)(?:\s*<a class="chip" href="/presentaciones/\?tema=[^"]*"[^>]*>[^<]*</a>)*', lambda m: m.group(1) + chips, s, count=1)
 open(p, 'w', encoding='utf-8').write(s)
 
 if '--portada' in sys.argv:

@@ -1262,3 +1262,57 @@ body.acceso { background: #fff; }
 .lam-lista .lista b { color: var(--gold-hi); font-weight: 600; }
 .lam-versus .lam-pie span { color: var(--muted); }
 .deck-expediente.lam-fotoportada .fp-tx { max-width: 52%; }
+
+/* Paso con reloj, lista de tareas y agenda en bloques */
+.lam-paso { background: #f6f1e6; color: var(--navy); }
+.lam-paso .lam-in { flex-direction: row; align-items: center; gap: 6cqi; }
+.paso-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2cqi; }
+.paso-tx .sobre-et { color: var(--gold-deep); }
+.paso-tx .lam-t { font-size: 5cqi; line-height: 1.05; max-width: 18ch; }
+.paso-tx .lam-x { font-size: 2.2cqi; line-height: 1.5; color: #3a4463; max-width: 44ch; }
+.reloj { flex: none; width: 30cqi; height: 30cqi; margin-right: 2cqi; }
+.reloj path { fill: none; stroke: rgba(26, 35, 64, .12); stroke-width: 14; }
+.reloj path.hecho { stroke: rgba(143, 116, 51, .55); }
+.reloj path.actual { stroke: var(--gold); }
+.reloj text { font: 500 46px/1 var(--display); font-variation-settings: "wdth" 112; fill: var(--navy); }
+.reloj text.de { font: 600 11px var(--body); letter-spacing: .16em; fill: var(--gold-deep); text-transform: uppercase; }
+.lam-paso .lam-pie, .lam-tareas .lam-pie { color: var(--muted); }
+
+.lam-tareas { background: #f6f1e6; color: var(--navy); }
+.lam-tareas .lam-in { gap: 2cqi; padding-top: 4.6cqi; }
+.tareas-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqi; }
+.tareas-cab .sobre-et { color: var(--gold-deep); }
+.tareas-cab .lam-t { font-size: 3.4cqi; margin-top: .8cqi; }
+.tareas-cols { margin: 0; display: flex; gap: 1.6cqi; }
+.tareas-cols span { font: 600 1.05cqi/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); border: .1cqi solid rgba(143, 116, 51, .4); border-radius: 99px; padding: .6cqi 1cqi; }
+.tareas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqi; border-top: .15cqi solid var(--navy); padding-top: 1.6cqi; }
+.grupo > b { display: block; font: 600 1.3cqi/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 1.2cqi; }
+.grupo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1cqi; }
+.grupo li { display: flex; align-items: center; gap: 1cqi; font-size: 1.5cqi; line-height: 1.25; padding: .55cqi 0; border-bottom: .1cqi solid rgba(26, 35, 64, .12); }
+.grupo li i { flex: none; width: 1.3cqi; height: 1.3cqi; border: .15cqi solid rgba(26, 35, 64, .45); border-radius: .25cqi; }
+
+.lam-agenda { background: #0f1630; color: #fff; }
+.lam-agenda .lam-in { flex-direction: row; align-items: center; gap: 5cqi; }
+.lam-agenda .lam-pie { color: rgba(255, 255, 255, .5); }
+.agenda { flex: 1; min-width: 0; display: grid; gap: 1cqi; }
+.bloque { display: grid; grid-template-columns: 9cqi 1fr; align-items: center; gap: 1.6cqi; }
+.bloque span { font: 600 1.3cqi/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .45); text-align: right; }
+.bloque b { font: 500 1.9cqi/1.25 var(--body); background: #1a2347; border-left: .4cqi solid rgba(201, 169, 97, .5); border-radius: .6cqi; padding: 1.5cqi 2cqi; }
+.bloque.dest span { color: var(--gold-hi); }
+.bloque.dest b { background: var(--gold); color: var(--navy); border-left-color: var(--navy); font-weight: 600; }
+
+/* "Administración del tiempo": agenda ejecutiva (hojas rayadas con margen dorado) */
+.deck-agenda.lam-paso, .deck-agenda.lam-escena {
+  background-color: #f6f1e6;
+  background-image: linear-gradient(90deg, transparent 6.6cqi, rgba(201, 169, 97, .55) 6.6cqi, rgba(201, 169, 97, .55) 6.75cqi, transparent 6.75cqi), repeating-linear-gradient(0deg, rgba(26, 35, 64, .06) 0 .1cqi, transparent .1cqi 3.2cqi);
+}
+.deck-agenda.lam-paso .lam-in, .deck-agenda.lam-escena .lam-in { padding-left: 10cqi; }
+.deck-agenda.lam-idea2, .deck-agenda.lam-cifras, .deck-agenda.lam-lista, .deck-agenda.lam-ficha, .deck-agenda.lam-agenda { background-color: #0f1630; }
+.deck-agenda.lam-escena .lam-t { font-size: 3.6cqi; max-width: 34ch; }
+.deck-agenda.lam-escena .lam-t em { color: #1f3fa8; font-family: var(--display); }
+.deck-agenda.lam-fotoportada .lam-t { font-size: 6cqi; }
+.deck-agenda.lam-mitad .mitad-img { width: 38%; }
+.deck-agenda.lam-mitad .lam-pie { left: 44%; }
+.deck-agenda.lam-mitad .lam-t { font-size: 5.4cqi; }
+.deck-agenda.lam-mitad .lam-x { font-size: 3cqi; color: var(--gold-hi); }
+.tareas-cols span { white-space: nowrap; }

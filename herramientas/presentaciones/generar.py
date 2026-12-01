@@ -279,6 +279,33 @@ def lamina(l, n, total):
     {pie(n, total)}"""
         l.setdefault('titulo', a_['titulo'] + ' vs ' + b_['titulo']); l.setdefault('texto', a_['texto'] + ' ' + b_['texto'])
         return f'<div class="lam lam-versus {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'paso':
+        # Reloj de pasos: un segmento por paso; los hechos en dorado, el actual resaltado
+        import math
+        k, p = l['de'], l['paso']; segs = []
+        for i in range(k):
+            a0 = -math.pi / 2 + i * 2 * math.pi / k + .06; a1 = -math.pi / 2 + (i + 1) * 2 * math.pi / k - .06
+            x0, y0, x1, y1 = 100 + 84 * math.cos(a0), 100 + 84 * math.sin(a0), 100 + 84 * math.cos(a1), 100 + 84 * math.sin(a1)
+            clase = 'hecho' if i < p - 1 else ('actual' if i == p - 1 else '')
+            segs.append(f'<path class="{clase}" d="M{x0:.2f} {y0:.2f} A84 84 0 0 1 {x1:.2f} {y1:.2f}"/>')
+        reloj = f'<svg class="reloj" viewBox="0 0 200 200" aria-hidden="true">{"".join(segs)}<text x="100" y="112" text-anchor="middle">{p:02d}</text><text class="de" x="100" y="136" text-anchor="middle">de {k:02d}</text></svg>'
+        cuerpo = f"""<div class="paso-tx"><p class="sobre-et">Paso {p} de {k}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
+    {reloj}
+    {pie(n, total, True)}"""
+        return f'<div class="lam lam-paso {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'tareas':
+        grupos = ''.join(f'<div class="grupo"><b>{g}</b><ul>{"".join(f"<li><i></i>{x}</li>" for x in xs)}</ul></div>' for g, xs in l['grupos'])
+        cuerpo = f"""<div class="tareas-cab"><div><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3></div><p class="tareas-cols"><span>Prioridad A · B · C</span><span>Responsable</span><span>Fecha límite</span></p></div>
+    <div class="tareas">{grupos}</div>
+    {pie(n, total, True)}"""
+        l.setdefault('texto', ' · '.join(f'{g}: ' + ', '.join(xs) for g, xs in l['grupos']))
+        return f'<div class="lam lam-tareas {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'agenda':
+        filas = ''.join(f'<div class="bloque{" dest" if b.get("d") else ""}"><span>{b["h"]}</span><b>{b["t"]}</b></div>' for b in l['bloques'])
+        cuerpo = f"""<div class="red-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
+    <div class="agenda">{filas}</div>
+    {pie(n, total)}"""
+        return f'<div class="lam lam-agenda {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
     raise ValueError(t)
 
 
@@ -292,7 +319,8 @@ minis = ''.join(f'<button type="button" data-i="{i}" aria-label="Ir a la lámina
 trans = ''.join(
     f'<li><b>{sin_tags(l.get("titulo", ""))}</b>' + (f'<p>{l["dato"]}</p>' if l.get('dato') else '') + (f'<p>{sin_tags(l["texto"])}</p>' if l.get('texto') else '')
     + (f'<p>{sin_tags(" · ".join(l.get("puntos") or l.get("pasos")))}</p>' if (l.get('puntos') or l.get('pasos')) and l['tipo'] not in ('onda', 'red', 'capas', 'triada') else '')
-    + (f'<p>{sin_tags(" · ".join(c["n"] + " " + c["t"] for c in l["cifras"]))}</p>' if l.get('cifras') else '') + '</li>\n'
+    + (f'<p>{sin_tags(" · ".join(c["n"] + " " + c["t"] for c in l["cifras"]))}</p>' if l.get('cifras') else '')
+    + (f'<p>{sin_tags(" · ".join(b["h"] + " " + b["t"] for b in l["bloques"]))}</p>' if l.get('bloques') else '') + '</li>\n'
     for l in L)
 url = f'https://isidrohuerta.github.io/presentaciones/{D["slug"]}/'
 
