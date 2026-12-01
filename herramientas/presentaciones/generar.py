@@ -324,7 +324,7 @@ trans = ''.join(
     for l in L)
 url = f'https://isidrohuerta.github.io/presentaciones/{D["slug"]}/'
 
-plantilla = open(os.path.join(RAIZ, 'presentaciones/servicio-extraordinario/index.html'), encoding='utf-8').read()
+plantilla = open(os.path.join(RAIZ, 'presentaciones/planes-airports-and-life/index.html'), encoding='utf-8').read()
 cabeza = plantilla[:plantilla.index('<section class="visor-sec"')]
 cola = plantilla[plantilla.index('</main>'):]
 cabeza = re.sub(r'<title>.*?</title>', f'<title>{e(D["titulo"])} · Cenit Comunicaciones</title>', cabeza, flags=re.S)
