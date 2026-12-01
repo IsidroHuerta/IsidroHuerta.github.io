@@ -174,6 +174,85 @@ def lamina(l, n, total):
     {graf}
     {pie(n, total)}'''
         return f'<div class="lam lam-especie {"lam-especies " if t == "especies" else ""}{D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'cifras':
+        # Varias cifras lado a lado; 'nivel' (0-1) dibuja una barra vertical de llenado
+        items = []
+        for c in l['cifras']:
+            nivel = f'<span class="nivel"><i style="transform:scaleY({c["nivel"]:.3f})"></i></span>' if 'nivel' in c else ''
+            items.append(f'<div class="cifra">{nivel}<div><p class="cifra-n{' largo' if any(len(x['n']) > 8 for x in l['cifras']) else ''}">{c["n"]}</p><b>{c["t"]}</b>{f"<p>{c['x']}</p>" if c.get('x') else ''}</div></div>')
+        cuerpo = f'''<p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>
+    <div class="cifras" style="--k:{len(items)}">{''.join(items)}</div>
+    {f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}
+    {pie(n, total)}'''
+        return f'<div class="lam lam-cifras {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'lista':
+        items = ''.join(f'<li>{it}</li>' for it in l['puntos'])
+        cuerpo = f'''<div class="red-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
+    <ul class="lista">{items}</ul>
+    {pie(n, total)}'''
+        return f'<div class="lam lam-lista {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'ciclo':
+        import math
+        k = len(l['pasos']); nodos = []
+        for i, p in enumerate(l['pasos']):
+            a = -math.pi / 4 + i * 2 * math.pi / k
+            x, y = 50 + 50 * math.cos(a), 50 + 50 * math.sin(a)
+            nodos.append(f'<span class="paso" style="left:{x:.1f}%;top:{y:.1f}%"><em>Paso {i + 1}</em>{p}</span>')
+        cuerpo = f'''<div class="red-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
+    <div class="ciclo"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><marker id="pt{n}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c9a961"/></marker></defs>
+      {''.join(f'<path class="arco" marker-end="url(#pt{n})" d="M{100 + 80 * math.cos(-math.pi / 4 + i * 2 * math.pi / k + .32):.2f} {100 + 80 * math.sin(-math.pi / 4 + i * 2 * math.pi / k + .32):.2f} A80 80 0 0 1 {100 + 80 * math.cos(-math.pi / 4 + (i + 1) * 2 * math.pi / k - .32):.2f} {100 + 80 * math.sin(-math.pi / 4 + (i + 1) * 2 * math.pi / k - .32):.2f}"/>' for i in range(k))}
+      <text x="100" y="96" text-anchor="middle">{l.get('centro', '')}</text><text class="sub" x="100" y="112" text-anchor="middle">{l.get('centro2', '')}</text></svg>{''.join(nodos)}</div>
+    {pie(n, total)}'''
+        return f'<div class="lam lam-ciclo {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'escalera':
+        k = len(l['pasos'])
+        pasos = ''.join(f'<div class="esc" style="height:{34 + i * 52 / (k - 1):.0f}%"><span>{i + 1:02d}</span><b>{p}</b></div>' for i, p in enumerate(l['pasos']))
+        cuerpo = f'''<div class="red-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
+    <div class="escalera">{pasos}</div>
+    {pie(n, total)}'''
+        return f'<div class="lam lam-escalera {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'onda':
+        import math
+        def senal(ciclos, amp, w=600, h=80):
+            pts = ' '.join(f'{x:.1f},{h / 2 - amp * math.sin(x / w * ciclos * 2 * math.pi):.1f}' for x in range(0, w + 1, 2))
+            return f'<svg class="senal" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="{pts}"/></svg>'
+        if l.get('todas'):
+            filas = ''.join(f'<div class="onda-fila{" sel" if o.get("d") else ""}"><div class="onda-n"><b>{o["nombre"]}</b><span>{o["hz"]}</span></div>{senal(o["ciclos"], o.get("amp", 26))}<p>{o["estado"]}</p></div>' for o in l['ondas'])
+            cuerpo = f'''<p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>
+    <div class="ondas">{filas}</div>
+    {pie(n, total)}'''
+            return f'<div class="lam lam-ondas {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+        items = ''.join(f'<li>{it}</li>' for it in l['puntos'])
+        cuerpo = f'''<div class="onda-cab"><div><p class="sobre-et">{l.get('etiqueta', 'Ondas cerebrales')}</p><h3 class="lam-t">{l['titulo']}</h3></div><p class="onda-hz">{l['hz']}<span>ciclos por segundo (Hz)</span></p></div>
+    {senal(l['ciclos'], l.get('amp', 28), h=90)}
+    <ul class="lista">{items}</ul>
+    {pie(n, total)}'''
+        l.setdefault('texto', ' · '.join(l['puntos']))
+        return f'<div class="lam lam-onda {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'respira':
+        # Ciclo de respiración: sube al inhalar, se sostiene, baja al exhalar, pausa abajo
+        import math
+        fases = [('Inhala', l['tiempos'][0]), ('Mantén', l['tiempos'][1]), ('Exhala', l['tiempos'][2]), ('Pausa', l['tiempos'][3])]
+        tot = sum(f[1] for f in fases); W, alto, bajo = 600, 24, 136
+        x = 0; pts = []; etis = []
+        for i, (nom, tt) in enumerate(fases):
+            w = tt / tot * W
+            for s in range(0, 21):
+                u = s / 20; px = x + u * w
+                if i == 0: py = bajo - (bajo - alto) * (1 - math.cos(u * math.pi)) / 2
+                elif i == 1: py = alto
+                elif i == 2: py = alto + (bajo - alto) * (1 - math.cos(u * math.pi)) / 2
+                else: py = bajo
+                pts.append(f'{px:.1f},{py:.1f}')
+            etis.append(f'<div class="fase" style="width:{tt / tot * 100:.2f}%"><b>{tt}</b><span>{nom}</span></div>')
+            x += w
+        svg = f'<svg class="respiro" viewBox="0 0 {W} 160" preserveAspectRatio="none" aria-hidden="true"><polyline points="{" ".join(pts)}"/></svg>'
+        cuerpo = f'''<div class="onda-cab"><div><p class="sobre-et">{l.get('etiqueta', 'Ejercicio de respiración · Chi Kung')}</p><h3 class="lam-t">{l['titulo']}</h3></div><p class="onda-hz">{l['hz']}<span>ondas {l['onda']}</span></p></div>
+    <div class="respira">{svg}<div class="fases">{''.join(etis)}</div></div>
+    <p class="lam-x">Tiempos por fase. Repite el ciclo con calma; cuenta mentalmente.</p>
+    {pie(n, total)}'''
+        l.setdefault('texto', ', '.join(f'{nom}: {tt} tiempos' for nom, tt in fases))
+        return f'<div class="lam lam-respira {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
     raise ValueError(t)
 
 
@@ -185,7 +264,9 @@ L = D['laminas']; total = len(L)
 laminas = [lamina(l, i + 1, total) for i, l in enumerate(L)]
 minis = ''.join(f'<button type="button" data-i="{i}" aria-label="Ir a la lámina {i + 1}" aria-current="{"true" if i == 0 else "false"}"><span aria-hidden="true" style="display:block">{h}</span></button>\n' for i, h in enumerate(laminas))
 trans = ''.join(
-    f'<li><b>{sin_tags(l.get("titulo", ""))}</b>' + (f'<p>{l["dato"]}</p>' if l.get('dato') else '') + (f'<p>{sin_tags(l["texto"])}</p>' if l.get('texto') else '') + '</li>\n'
+    f'<li><b>{sin_tags(l.get("titulo", ""))}</b>' + (f'<p>{l["dato"]}</p>' if l.get('dato') else '') + (f'<p>{sin_tags(l["texto"])}</p>' if l.get('texto') else '')
+    + (f'<p>{sin_tags(" · ".join(l.get("puntos") or l.get("pasos")))}</p>' if (l.get('puntos') or l.get('pasos')) and l['tipo'] not in ('onda', 'red', 'capas', 'triada') else '')
+    + (f'<p>{sin_tags(" · ".join(c["n"] + " " + c["t"] for c in l["cifras"]))}</p>' if l.get('cifras') else '') + '</li>\n'
     for l in L)
 url = f'https://isidrohuerta.github.io/presentaciones/{D["slug"]}/'
 
