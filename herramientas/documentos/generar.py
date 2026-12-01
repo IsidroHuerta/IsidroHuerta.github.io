@@ -192,7 +192,7 @@ sec = f'''<!-- DOCUMENTOS -->
 <!-- /DOCUMENTOS -->
 '''
 s = re.sub(r'<!-- DOCUMENTOS -->.*?<!-- /DOCUMENTOS -->\n', '', s, flags=re.S)
-s = s.replace('\n\n</main>', '\n' + sec + '\n</main>', 1)
+s = s.replace('<!-- PODCAST -->', sec + '<!-- PODCAST -->', 1) if '<!-- PODCAST -->' in s else s.replace('\n\n</main>', '\n' + sec + '\n</main>', 1)
 temas = sorted(set(re.findall(r'<a class="cat-card[^"]*"[^>]*? data-tema="([^"]+)"', s)))
 chips = ''.join(f'\n          <a class="chip" href="/presentaciones/?tema={t}" data-tema="{t}" aria-pressed="false">{t}</a>' for t in temas)
 s = re.sub(r'(<a class="chip" href="/presentaciones/" data-tema="" aria-pressed="true">Todas</a>)(?:\s*<a class="chip" href="/presentaciones/\?tema=[^"]*"[^>]*>[^<]*</a>)*', lambda m: m.group(1) + chips, s, count=1)
