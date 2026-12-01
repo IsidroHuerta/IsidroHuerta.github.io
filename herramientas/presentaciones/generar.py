@@ -143,6 +143,37 @@ def lamina(l, n, total):
     <div class="roles">{tarjetas}</div>
     {pie(n, total)}'''
         return f'<div class="lam lam-roles {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'linea':
+        # Línea de tiempo: marcas puntuales ('a') o tramos ('a' a 'b'), en % del ancho
+        ms = []
+        for m in l['marcas']:
+            clase = 'marca' + (' tramo' if 'b' in m else '') + (' dest' if m.get('d') else '') + (' abajo' if m.get('abajo') else '')
+            ancho = f';width:{m["b"] - m["a"]:.2f}%' if 'b' in m else ''
+            ms.append(f'<div class="{clase}" style="left:{m["a"]:.2f}%{ancho}"><i></i><span><b>{m["t"]}</b>{m.get("s", "")}</span></div>')
+        cuerpo = f'''<div class="linea-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
+    <div class="linea"><div class="linea-eje"></div>{''.join(ms)}<span class="linea-izq">{l['escala'][0]}</span><span class="linea-der">{l['escala'][1]}</span></div>
+    {pie(n, total)}'''
+        return f'<div class="lam lam-linea {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t in ('especie', 'especies'):
+        # Diagrama de las especies sobre los últimos 5 millones de años (izquierda: hace 5 M; derecha: hoy)
+        E = D['especies']; sel = l.get('i', -1)
+        filas = []
+        for i, sp in enumerate(E):
+            izq = (5 - sp['desde']) / 5 * 100; w = max((sp['desde'] - sp['hasta']) / 5 * 100, .6)
+            filas.append(f'<div class="sp{" sel" if i == sel or (t == "especies" and sp.get("d")) else ""}"><span class="sp-n">{sp["corto"]}</span><span class="sp-pista"><i style="left:{izq:.2f}%;width:{w:.2f}%"></i></span></div>')
+        reglas = ''.join(f'<span style="left:{k * 20}%">{("hace 5 M" if k == 0 else str(5 - k) + " M") if k < 5 else "hoy"}</span>' for k in range(6))
+        graf = f'<div class="gantt">{"".join(filas)}<div class="gantt-regla"><span class="sp-n"></span><span class="sp-pista">{reglas}</span></div></div>'
+        if t == 'especie':
+            sp = E[sel]
+            tx = f'''<div class="esp-tx"><p class="sobre-et">{sp['grupo']}</p><h3 class="lam-t">{sp['nombre']}</h3>
+      <p class="esp-et">Habitó la Tierra</p><p class="lam-dato">{sp['dur']}</p><p class="lam-x">{sp['rango']}</p></div>'''
+            l.setdefault('titulo', sp['nombre']); l.setdefault('dato', sp['dur']); l.setdefault('texto', sp['rango'])
+        else:
+            tx = f'''<div class="esp-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>'''
+        cuerpo = f'''{tx}
+    {graf}
+    {pie(n, total)}'''
+        return f'<div class="lam lam-especie {"lam-especies " if t == "especies" else ""}{D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
     raise ValueError(t)
 
 

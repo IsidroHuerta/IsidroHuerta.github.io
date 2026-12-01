@@ -1070,3 +1070,67 @@ body.acceso { background: #fff; }
 .rol p { margin: 0; font-size: 1.6cqi; color: #c9cfe3; }
 .rol.contra { background: var(--gold); color: var(--navy); }
 .rol.contra .flecha { color: var(--navy); } .rol.contra p { color: rgba(26, 35, 64, .8); }
+
+/* Línea de tiempo y diagrama de especies */
+.lam-linea, .lam-especie { background: #0f1630; color: #fff; }
+.lam-linea .lam-in { justify-content: space-between; padding-bottom: 12cqi; }
+.linea-tx { display: flex; flex-direction: column; gap: 1.6cqi; max-width: 70%; }
+.linea-tx .sobre-et, .esp-tx .sobre-et { color: var(--gold); }
+.linea-tx .lam-t { font-size: 4.2cqi; line-height: 1.08; }
+.linea-tx .lam-x { font-size: 2.1cqi; color: #c9cfe3; max-width: 58ch; }
+.lam .lam-t em { font-style: italic; color: var(--gold-hi); }
+.linea { position: relative; height: 16cqi; margin: 0 3cqi; }
+.linea-eje { position: absolute; left: 0; right: 0; top: 50%; height: .2cqi; background: rgba(201, 169, 97, .45); }
+.linea .marca { position: absolute; top: 50%; }
+.linea .marca > i { position: absolute; left: 0; top: 0; width: 1.4cqi; height: 1.4cqi; border-radius: 50%; background: #c9cfe3; transform: translate(-50%, -50%); }
+.linea .marca.dest > i { width: 2.4cqi; height: 2.4cqi; background: var(--gold); box-shadow: 0 0 0 .8cqi rgba(201, 169, 97, .2); }
+.linea .marca.tramo > i { width: 100%; height: 1.4cqi; border-radius: .7cqi; transform: translateY(-50%); background: var(--gold); }
+.linea .marca span { position: absolute; bottom: 2.2cqi; left: 0; transform: translateX(-50%); width: 22cqi; text-align: center; font: 400 1.5cqi/1.3 var(--body); color: #c9cfe3; }
+.linea .marca.abajo span { bottom: auto; top: 2.2cqi; }
+.linea .marca[style^="left:0"] span, .linea .marca[style^="left:0."] span { transform: none; text-align: left; }
+.linea .marca[style^="left:100"] span, .linea .marca[style^="left:9"] span { transform: translateX(-100%); text-align: right; }
+.linea .marca.tramo span { left: 50%; transform: translateX(-60%); }
+.linea .marca span b { display: block; font: 600 2cqi/1.1 var(--display); font-variation-settings: "wdth" 112; color: #fff; margin-bottom: .4cqi; }
+.linea .marca.dest span b { color: var(--gold-hi); }
+.linea-izq, .linea-der { position: absolute; top: calc(50% + 7.4cqi); font: 600 1.15cqi/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .4); }
+.linea-izq { left: 0; } .linea-der { right: 0; }
+.lam-linea .lam-pie, .lam-especie .lam-pie { color: rgba(255, 255, 255, .5); }
+
+.lam-especie .lam-in { flex-direction: row; align-items: center; gap: 5cqi; }
+.esp-tx { flex: 0 0 36%; min-width: 0; display: flex; flex-direction: column; gap: 1.2cqi; }
+.esp-tx .lam-t { font-size: 4.4cqi; line-height: 1.05; }
+.esp-tx .lam-t em { color: #fff; }
+.esp-et { margin: 1.6cqi 0 0; font: 600 1.3cqi/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.esp-tx .lam-dato { margin: 0; font: 500 5.4cqi/1 var(--display); font-variation-settings: "wdth" 112; color: var(--gold-hi); letter-spacing: -.01em; }
+.esp-tx .lam-x { font-size: 1.9cqi; color: #c9cfe3; }
+.lam-especies .esp-tx .lam-t { font-size: 4cqi; }
+.gantt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.5cqi; margin-bottom: 3cqi; }
+.gantt .sp { display: flex; align-items: center; gap: 1.6cqi; }
+.gantt .sp-n { flex: 0 0 15cqi; font: 500 1.45cqi/1.1 var(--body); color: rgba(255, 255, 255, .45); text-align: right; }
+.gantt .sp-pista { position: relative; flex: 1; height: 2cqi; border-left: .15cqi solid rgba(255, 255, 255, .15); background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), rgba(255, 255, 255, .08) calc(20% - 1px) 20%); }
+.gantt .sp-pista i { position: absolute; top: .5cqi; bottom: .5cqi; border-radius: 99px; background: rgba(201, 169, 97, .3); }
+.gantt .sp.sel .sp-n { color: #fff; font-weight: 600; }
+.gantt .sp.sel .sp-pista i { top: 0; bottom: 0; background: var(--gold); }
+.gantt-regla .sp-pista { height: 2cqi; background: none; border: 0; }
+.gantt-regla .sp-pista span { position: absolute; top: .4cqi; transform: translateX(-50%); font: 500 1.15cqi/1 var(--body); color: rgba(255, 255, 255, .4); white-space: nowrap; }
+.gantt-regla .sp-pista span:first-child { transform: none; } .gantt-regla .sp-pista span:last-child { transform: translateX(-100%); }
+
+/* "Una historia del universo": carta estelar */
+.deck-cosmos.lam-dato2, .deck-cosmos.lam-linea, .deck-cosmos.lam-especie, .deck-cosmos.lam-idea2 {
+  background-color: #0b1022;
+  background-image: radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, .5), transparent), radial-gradient(1px 1px at 70% 80%, rgba(255, 255, 255, .35), transparent), radial-gradient(1.5px 1.5px at 85% 15%, rgba(232, 207, 145, .6), transparent), radial-gradient(1px 1px at 40% 65%, rgba(255, 255, 255, .25), transparent);
+  background-size: 23cqi 19cqi, 31cqi 27cqi, 47cqi 41cqi, 17cqi 13cqi;
+}
+.deck-cosmos.lam-dato2 .lam-dato.largo { font-size: 8cqi; }
+.deck-cosmos.lam-fotodato .lam-dato { font-size: 7cqi; }
+.deck-cosmos.lam-idea2 .lam-t { font-size: 4.6cqi; max-width: 28ch; }
+.deck-cosmos.lam-fotoportada .lam-t { font-size: 5.6cqi; }
+.deck-cosmos.lam-fotoportada .fp-tx { max-width: 50%; }
+.deck-cosmos.lam-fotodato .fd-tx { max-width: 40%; }
+.deck-cosmos.lam-fotodato .lam-dato { font-size: 5.8cqi; line-height: 1.02; }
+.esp-tx .lam-dato { white-space: normal; font-size: 4.6cqi; }
+.esp-tx .lam-t { font-size: 3.8cqi; overflow-wrap: anywhere; }
+.gantt-regla { display: flex; gap: 1.6cqi; }
+.deck-cosmos.lam-fotodato .lam-dato { white-space: normal; }
+.deck-cosmos.lam-fotodato::after { background: linear-gradient(270deg, rgba(10, 16, 34, .92) 0%, rgba(10, 16, 34, .6) 45%, rgba(10, 16, 34, 0) 72%); }
+.esp-tx .lam-t { font-size: 3.4cqi; overflow-wrap: normal; }
