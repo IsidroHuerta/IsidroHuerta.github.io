@@ -1,0 +1,38 @@
+# Planes, Airports and Life — Isidro Huerta (original en SlideShare, 12 láminas, en inglés)
+# Estilo: aviación. Cada lección es un pase de abordar; la ruta de vuelo avanza lección por lección.
+IMG = '/img/presentaciones/'
+DECK = {
+  'slug': 'planes-airports-and-life',
+  'titulo': 'Planes, Airports and Life',
+  'categoria': 'Liderazgo',
+  'idioma': 'en inglés',
+  'clase': 'deck-vuelo',
+  'resumen': 'Diez lecciones de vida que Isidro aprendió en veinte años en aerolíneas internacionales: el equipaje que de verdad importa, la turbulencia, el acercamiento a las personas y por qué primero va tu máscara de oxígeno.',
+  'laminas': [
+    {'tipo': 'fotoportada', 'img': IMG + 'planes-portada.jpg', 'titulo': 'Planes, Airports and Life', 'texto': 'Ten lessons from twenty years in the air'},
+    {'tipo': 'pase', 'leccion': 1, 'de': 10, 'desde': 'Plan', 'hacia': 'Journey', 'asiento': '1A',
+     'titulo': 'A trip is like life itself', 'texto': 'Most of the time a trip starts with a plan. Sometimes, though, you need to keep moving without one.'},
+    {'tipo': 'mitad', 'leccion': 2, 'de': 10, 'img': IMG + 'planes-maleta.jpg',
+     'titulo': 'An important item to pack', 'texto': 'We pack everything we may need for a trip, yet we often forget to pack the first thing: a good attitude.'},
+    {'tipo': 'pase', 'leccion': 3, 'de': 10, 'desde': 'Delay', 'hacia': 'Readiness', 'asiento': '3C',
+     'titulo': 'Be prepared for any contingency', 'texto': 'In the real world, delays, detours and cancellations happen, regardless of who you are.'},
+    {'tipo': 'pase', 'leccion': 4, 'de': 10, 'desde': 'Seat', 'hacia': 'Service', 'asiento': '4D',
+     'titulo': 'While on a plane, be diligent', 'texto': 'If you can help someone else, do it, and not only people who need special assistance. One day someone will return the courtesy.'},
+    {'tipo': 'pase', 'leccion': 5, 'de': 10, 'desde': 'Strangers', 'hacia': 'Smiles', 'asiento': '5F',
+     'titulo': 'Smile and keep a good attitude', 'texto': 'On board you will meet people from different countries, cultures, religions and languages. A smile and a good attitude are universal values.'},
+    {'tipo': 'mitad', 'leccion': 6, 'de': 10, 'img': IMG + 'planes-cabina.jpg',
+     'titulo': 'During take-off or landing', 'texto': 'And even during the flight, there may be turbulence. Stay calm at all times, be patient and breathe deeply.'},
+    {'tipo': 'pase', 'leccion': 7, 'de': 10, 'desde': 'Headwind', 'hacia': 'Experience', 'asiento': '7A',
+     'titulo': 'Travel with a defined course', 'texto': 'There will be headwinds, drift, storms and detours. Keep going: they are called experiences.'},
+    {'tipo': 'pase', 'leccion': 8, 'de': 10, 'desde': 'Approach', 'hacia': 'Landing', 'asiento': '8B',
+     'titulo': 'The approach decides the landing', 'texto': 'The way we approach people is vital in every relationship. Observe the approach, and the touch.'},
+    {'tipo': 'fotodato', 'leccion': 9, 'de': 10, 'img': IMG + 'planes-ventana.jpg',
+     'titulo': 'See the big picture', 'dato': '35,000 ft', 'texto': 'Climb to thirty-five thousand feet and you will see a much better picture.'},
+    {'tipo': 'pase', 'leccion': 10, 'de': 10, 'desde': 'Others', 'hacia': 'You first', 'asiento': '10A',
+     'titulo': 'In case of a loss of cabin pressure', 'texto': 'Oxygen masks will drop. Put yours on first: only when we are well can we help others.'},
+    {'tipo': 'sobre', 'etiqueta': 'About this presentation',
+     'titulo': 'Twenty years in the air, one lesson per flight.',
+     'texto': 'I had the privilege of working for international airlines in the commercial area for twenty years, alongside colleagues, partners, embassies, public relations and advertising agencies. Those experiences, together with my work as a theatre actor and radio speaker, and thirteen years as a consultant and facilitator in leadership, communication, professional image and outplacement, became the ingredients of my first book, Cimientos para el desarrollo personal.'},
+    {'tipo': 'cierre', 'img': IMG + 'planes-pista.jpg', 'titulo': 'Thank you for flying with us.', 'texto': 'Gracias.'},
+  ],
+}
