@@ -993,3 +993,49 @@ body.acceso { background: #fff; }
 .lam-fotoportada .lam-in { padding-top: 14cqi; }
 .lam-fotoportada .fp-tx { max-width: 46%; }
 .lam-fotocierre .lam-in { justify-content: flex-start; padding-top: 11cqi; }
+
+/* Tipos generales de las presentaciones rediseñadas */
+.lam-idea2 { background: #0f1630; color: #fff; }
+.lam-idea2 .lam-in { justify-content: center; gap: 2.6cqi; padding-right: 16cqi; }
+.lam-idea2 .sobre-et { color: var(--gold); }
+.lam-idea2 .lam-t { font-size: 5.2cqi; line-height: 1.12; max-width: 24ch; }
+.lam-idea2 .lam-x { color: #c9cfe3; font-size: 2.4cqi; }
+.lam-idea2 .lam-pie, .lam-pregunta .lam-pie, .lam-dato2 .lam-pie, .lam-curva .lam-pie { color: rgba(255, 255, 255, .5); }
+.lam-pregunta { background: #0f1630; color: var(--navy); }
+.lam-pregunta .lam-in { justify-content: center; }
+.preg { background: #f6f1e6; border-radius: 2cqi; padding: 5cqi 6cqi; display: flex; flex-direction: column; gap: 2.2cqi; max-width: 88%; }
+.preg .sobre-et { color: var(--gold-deep); }
+.preg .lam-t { font-size: 3.8cqi; line-height: 1.2; max-width: 34ch; }
+.preg .lam-x { font-size: 2.2cqi; color: var(--gold-deep); font-weight: 600; }
+.lam-dato2 { background: #0f1630; color: #fff; }
+.lam-dato2 .lam-in { justify-content: center; gap: 1.8cqi; }
+.lam-dato2 .sobre-et { color: var(--gold); }
+.lam-dato2 .lam-dato { font: 500 9cqi/1 var(--display); font-variation-settings: "wdth" 100; color: var(--gold-hi); margin: 0; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lam-dato2 .lam-t { font-size: 3.4cqi; max-width: 30ch; }
+.lam-dato2 .lam-x { color: #c9cfe3; font-size: 2.3cqi; max-width: 52ch; }
+.lam-curva { background: #0f1630; color: #fff; }
+.lam-curva .lam-in { flex-direction: row; align-items: center; gap: 4cqi; }
+.curva-tx { width: 36%; display: flex; flex-direction: column; gap: 1.8cqi; }
+.curva-tx .sobre-et { color: var(--gold); }
+.curva-tx .lam-t { font-size: 4cqi; }
+.curva-tx .lam-x { font-size: 2.1cqi; color: #c9cfe3; }
+.curva { flex: 1; height: auto; overflow: visible; }
+.curva .rejilla line { stroke: rgba(255, 255, 255, .07); }
+.curva .eje { stroke: rgba(255, 255, 255, .3); }
+.curva .lineal { fill: none; stroke: #8f9bc2; stroke-width: 2.5; }
+.curva .comp { fill: none; stroke: var(--gold); stroke-width: 3.5; stroke-linejoin: round; }
+.curva .comp-p { fill: var(--gold); }
+.curva text { fill: #c9cfe3; font: 500 16px var(--body); }
+.curva .t-comp { fill: var(--gold-hi); font-weight: 600; }
+.curva .t-dias { fill: rgba(255, 255, 255, .45); font-size: 11px; }
+
+/* "Crecimiento compuesto": papel milimétrico de libro contable */
+.deck-compuesto.lam-idea2, .deck-compuesto.lam-pregunta, .deck-compuesto.lam-dato2, .deck-compuesto.lam-curva {
+  background-color: #0f1630;
+  background-image: linear-gradient(rgba(201, 169, 97, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 169, 97, .07) 1px, transparent 1px);
+  background-size: 2.5cqi 2.5cqi;
+}
+.deck-compuesto.lam-fotodato .lam-dato { font-size: 6.4cqi; }
+.curva-tx { flex: 0 0 34%; width: auto; min-width: 0; }
+.curva { flex: 1 1 0; min-width: 0; }
+.lam-dato2 .lam-dato.largo { font-size: 5.6cqi; }
