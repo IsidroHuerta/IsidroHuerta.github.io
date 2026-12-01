@@ -11,7 +11,7 @@ texto = (D['titulo'] + ' ' + D['resumen'] + ' ' + D['categoria']).lower()
 p = R + '/presentaciones/index.html'; s = open(p, encoding='utf-8').read()
 s = re.sub(r'\s*<a class="cat-card[^"]*" href="/presentaciones/' + D['slug'] + r'/".*?</a>', '', s, flags=re.S)
 tarjeta = f'''
-        <a class="cat-card" href="/presentaciones/{D['slug']}/" data-tema="{e(D['categoria'])}" data-texto="{e(texto)}">
+        <a class="cat-card" href="/presentaciones/{D['slug']}/" data-tipo="slides" data-tema="{e(D['categoria'])}" data-texto="{e(texto)}">
           <div class="deck-cover" aria-hidden="true" data-ui>{portada}</div>
           <div class="txt">
             <h2>{e(D['titulo'])}</h2>
@@ -23,7 +23,7 @@ tarjeta = f'''
 m = re.search(r'<a class="cat-card[^"]*".*?</a>', s, flags=re.S)
 s = s[:m.end()] + tarjeta + s[m.end():]
 # Un botón de filtro por cada tema que tenga al menos una tarjeta, en orden alfabético
-temas = sorted(set(re.findall(r'<a class="cat-card[^"]*" href="[^"]*" data-tema="([^"]+)"', s)))
+temas = sorted(set(re.findall(r'<a class="cat-card[^"]*"[^>]*? data-tema="([^"]+)"', s)))
 chips = ''.join(f'\n          <a class="chip" href="/presentaciones/?tema={t}" data-tema="{t}" aria-pressed="false">{t}</a>' for t in temas)
 s = re.sub(r'(<a class="chip" href="/presentaciones/" data-tema="" aria-pressed="true">Todas</a>)(?:\s*<a class="chip" href="/presentaciones/\?tema=[^"]*"[^>]*>[^<]*</a>)*', lambda m: m.group(1) + chips, s, count=1)
 open(p, 'w', encoding='utf-8').write(s)

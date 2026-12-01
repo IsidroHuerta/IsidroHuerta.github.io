@@ -12,7 +12,7 @@
     <link rel="preload" href="/img/cenit-logo-blanco.svg" as="image" />
     <link rel="stylesheet" href="/lib/archivo/archivo.css" />
     <link rel="stylesheet" href="/lib/inter/inter.css" />
-    <link rel="stylesheet" href="/css/cenit.css?v=1d0a6e05471e338e" />
+    <link rel="stylesheet" href="/css/cenit.css?v=190319a061825164" />
     
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -58,23 +58,32 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input type="search" name="q" placeholder="Buscar: tiempo, equipo, estrés…" id="q" autocomplete="off" enterkeyhint="search">
       </label>
+      <div class="tipos" role="group" aria-label="Tipo de contenido">
+        <a class="tipo" href="/presentaciones/" data-tipo="" aria-pressed="true">Todo</a>
+        <a class="tipo" href="/presentaciones/?tipo=slides" data-tipo="slides" aria-pressed="false">Slides</a>
+        <a class="tipo" href="/presentaciones/?tipo=documentos" data-tipo="documentos" aria-pressed="false">Documentos</a>
+      </div>
       <div class="chips" role="group" aria-label="Temas">
         <a class="chip" href="/presentaciones/" data-tema="" aria-pressed="true">Todas</a>
+          <a class="chip" href="/presentaciones/?tema=Aprendizaje" data-tema="Aprendizaje" aria-pressed="false">Aprendizaje</a>
           <a class="chip" href="/presentaciones/?tema=Bienestar" data-tema="Bienestar" aria-pressed="false">Bienestar</a>
           <a class="chip" href="/presentaciones/?tema=Imagen" data-tema="Imagen" aria-pressed="false">Imagen</a>
           <a class="chip" href="/presentaciones/?tema=Liderazgo" data-tema="Liderazgo" aria-pressed="false">Liderazgo</a>
           <a class="chip" href="/presentaciones/?tema=Perspectiva" data-tema="Perspectiva" aria-pressed="false">Perspectiva</a>
           <a class="chip" href="/presentaciones/?tema=Productividad" data-tema="Productividad" aria-pressed="false">Productividad</a>
           <a class="chip" href="/presentaciones/?tema=Servicio" data-tema="Servicio" aria-pressed="false">Servicio</a>
+          <a class="chip" href="/presentaciones/?tema=Ventas" data-tema="Ventas" aria-pressed="false">Ventas</a>
       </div>
     </form>
+    <p class="vacio" id="vacio" hidden>No encontramos contenido con esa búsqueda. <a href="/presentaciones/">Ver todas</a></p>
   </div>
 </section>
 
-<section class="cat" aria-label="Catálogo">
+<section class="cat cat-slides" id="slides" aria-labelledby="t-slides">
   <div class="wrap">
+    <div class="cat-sec-cab"><h2 id="t-slides">Slides</h2><p>Presentaciones de Isidro, lámina por lámina.</p></div>
     <div class="cat-grid" id="catGrid">
-        <a class="cat-card feat" href="/presentaciones/los-colores/" data-tema="Imagen" data-texto="la importancia del color colores primarios, secundarios y terciarios, por qu&#xE9; el color decide una compra y qu&#xE9; comunica cada color en tu imagen profesional: cu&#xE1;l usar en una entrevista, para hablar en p&#xFA;blico o para proyectar liderazgo. imagen">
+        <a class="cat-card feat" href="/presentaciones/los-colores/" data-tipo="slides" data-tema="Imagen" data-texto="la importancia del color colores primarios, secundarios y terciarios, por qu&#xE9; el color decide una compra y qu&#xE9; comunica cada color en tu imagen profesional: cu&#xE1;l usar en una entrevista, para hablar en p&#xFA;blico o para proyectar liderazgo. imagen">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-colorportada lam-propio   tono-noche" data-n="1">
   <div class="lam-in">
         <h3 class="lam-t"><span class="cp-a">La importancia del</span>
@@ -90,7 +99,7 @@
             <p class="meta"><b class="deck-cat">Imagen</b> · 18 láminas · 11 min · octubre 2021</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/administracion-del-tiempo/" data-tema="Productividad" data-texto="administración del tiempo siete pasos para el manejo eficiente del tiempo, contados a través de raquel vega, gerente comercial, que tiene dos semanas para organizar el coctel de aniversario de su empresa. la historia de raquel vega, parte i. productividad">
+        <a class="cat-card" href="/presentaciones/administracion-del-tiempo/" data-tipo="slides" data-tema="Productividad" data-texto="administración del tiempo siete pasos para el manejo eficiente del tiempo, contados a través de raquel vega, gerente comercial, que tiene dos semanas para organizar el coctel de aniversario de su empresa. la historia de raquel vega, parte i. productividad">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-agenda" data-n="1"><img class="lam-fondo" src="/img/presentaciones/at-agenda.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Administración del tiempo</h3><p class="lam-x">7 pasos para el manejo eficiente del tiempo · La historia de Raquel Vega, parte I</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -100,7 +109,7 @@
             <p class="meta"><b class="deck-cat">Productividad</b> · 21 láminas · 13 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/cliente-interno/" data-tema="Servicio" data-texto="cliente interno vs alguien la historia de raquel vega, parte ii. antes de una junta, raquel se pregunta por qué su equipo trata con tanto profesionalismo a los clientes externos y no así entre ellos. la respuesta llega en una presentación sobre el cliente interno… y sobre el enemigo que vive en todas las organizaciones: alguien. servicio">
+        <a class="cat-card" href="/presentaciones/cliente-interno/" data-tipo="slides" data-tema="Servicio" data-texto="cliente interno vs alguien la historia de raquel vega, parte ii. antes de una junta, raquel se pregunta por qué su equipo trata con tanto profesionalismo a los clientes externos y no así entre ellos. la respuesta llega en una presentación sobre el cliente interno… y sobre el enemigo que vive en todas las organizaciones: alguien. servicio">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-expediente" data-n="1"><img class="lam-fondo" src="/img/presentaciones/ci-pasillo.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Cliente interno <em>vs</em> Alguien</h3><p class="lam-x">La historia de Raquel Vega · Parte II</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -110,7 +119,7 @@
             <p class="meta"><b class="deck-cat">Servicio</b> · 19 láminas · 11 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/respiracion-y-ondas-cerebrales/" data-tema="Bienestar" data-texto="respiración y ondas cerebrales cómo respiramos cuando estamos tranquilos y cuando estamos bajo estrés, qué hace la adrenalina, los tipos de respiración, las cuatro ondas cerebrales y cuatro ejercicios de respiración chi kung para llevar la mente de beta a delta. con fines educativos; no sustituye el consejo de un médico. bienestar">
+        <a class="cat-card" href="/presentaciones/respiracion-y-ondas-cerebrales/" data-tipo="slides" data-tema="Bienestar" data-texto="respiración y ondas cerebrales cómo respiramos cuando estamos tranquilos y cuando estamos bajo estrés, qué hace la adrenalina, los tipos de respiración, las cuatro ondas cerebrales y cuatro ejercicios de respiración chi kung para llevar la mente de beta a delta. con fines educativos; no sustituye el consejo de un médico. bienestar">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-onda" data-n="1"><img class="lam-fondo" src="/img/presentaciones/resp-portada.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Respiración y ondas cerebrales</h3><p class="lam-x">Cambiar por dentro para cambiar por fuera</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -120,7 +129,7 @@
             <p class="meta"><b class="deck-cat">Bienestar</b> · 28 láminas · 17 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/una-historia-del-universo/" data-tema="Perspectiva" data-texto="una historia del universo la edad de la tierra, la de la luna, el futuro del sol y cuánto tiempo habitó el planeta cada especie que nos antecedió. una historia larga, muy corta, que isidro cuenta para ganar perspectiva y recordar que todos tenemos el derecho a existir y el deber de coexistir. perspectiva">
+        <a class="cat-card" href="/presentaciones/una-historia-del-universo/" data-tipo="slides" data-tema="Perspectiva" data-texto="una historia del universo la edad de la tierra, la de la luna, el futuro del sol y cuánto tiempo habitó el planeta cada especie que nos antecedió. una historia larga, muy corta, que isidro cuenta para ganar perspectiva y recordar que todos tenemos el derecho a existir y el deber de coexistir. perspectiva">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-cosmos" data-n="1"><img class="lam-fondo" src="/img/presentaciones/uni-tierra.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Una historia larga, <em>muy corta</em>, del universo</h3><p class="lam-x">De la Tierra a nosotros, en millones de años</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -130,7 +139,7 @@
             <p class="meta"><b class="deck-cat">Perspectiva</b> · 15 láminas · 9 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/acercamiento-en-comunicacion/" data-tema="Liderazgo" data-texto="acercamiento en comunicación como en la aproximación de un avión, la manera en que te acercas a una persona decide cómo aterriza la conversación. una idea breve de isidro sobre el &quot;approach&quot; en la comunicación. liderazgo">
+        <a class="cat-card" href="/presentaciones/acercamiento-en-comunicacion/" data-tipo="slides" data-tema="Liderazgo" data-texto="acercamiento en comunicación como en la aproximación de un avión, la manera en que te acercas a una persona decide cómo aterriza la conversación. una idea breve de isidro sobre el &quot;approach&quot; en la comunicación. liderazgo">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-acercamiento" data-n="1"><img class="lam-fondo" src="/img/presentaciones/ac-cabina.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Acercamiento</h3><p class="lam-x">Comunicación · Aproximación · “Approach”</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -140,7 +149,7 @@
             <p class="meta"><b class="deck-cat">Liderazgo</b> · 3 láminas · 2 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/trabajo-en-equipo/" data-tema="Liderazgo" data-texto="trabajo en equipo: la única opción los valores que sostienen a un equipo, cómo el trabajo de cada persona llega hasta la productividad de la organización, y los cuatro tipos de jugador que todo equipo necesita. liderazgo">
+        <a class="cat-card" href="/presentaciones/trabajo-en-equipo/" data-tipo="slides" data-tema="Liderazgo" data-texto="trabajo en equipo: la única opción los valores que sostienen a un equipo, cómo el trabajo de cada persona llega hasta la productividad de la organización, y los cuatro tipos de jugador que todo equipo necesita. liderazgo">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-equipo" data-n="1"><img class="lam-fondo" src="/img/presentaciones/eq-gansos.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Trabajo en equipo</h3><p class="lam-x">La única opción</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -150,7 +159,7 @@
             <p class="meta"><b class="deck-cat">Liderazgo</b> · 7 láminas · 4 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/crecimiento-compuesto/" data-tema="Liderazgo" data-texto="crecimiento compuesto un gusano de 10 mm que crece solo 10 % al día: ¿cuánto medirá en un año? un ejercicio de isidro sobre el poder del crecimiento compuesto y por qué la intuición se queda corta frente a lo que crece sobre sí mismo. liderazgo">
+        <a class="cat-card" href="/presentaciones/crecimiento-compuesto/" data-tipo="slides" data-tema="Liderazgo" data-texto="crecimiento compuesto un gusano de 10 mm que crece solo 10 % al día: ¿cuánto medirá en un año? un ejercicio de isidro sobre el poder del crecimiento compuesto y por qué la intuición se queda corta frente a lo que crece sobre sí mismo. liderazgo">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-compuesto" data-n="1"><img class="lam-fondo" src="/img/presentaciones/comp-nautilo.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Crecimiento compuesto</h3><p class="lam-x">Lo que crece un poco cada día, sobre lo que ya creció</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -160,7 +169,7 @@
             <p class="meta"><b class="deck-cat">Liderazgo</b> · 9 láminas · 5 min · en español</p>
           </div>
         </a>
-        <a class="cat-card" href="/presentaciones/planes-airports-and-life/" data-tema="Liderazgo" data-texto="planes, airports and life diez lecciones de vida que isidro aprendió en veinte años en aerolíneas internacionales: el equipaje que de verdad importa, la turbulencia, el acercamiento a las personas y por qué primero va tu máscara de oxígeno. liderazgo">
+        <a class="cat-card" href="/presentaciones/planes-airports-and-life/" data-tipo="slides" data-tema="Liderazgo" data-texto="planes, airports and life diez lecciones de vida que isidro aprendió en veinte años en aerolíneas internacionales: el equipaje que de verdad importa, la turbulencia, el acercamiento a las personas y por qué primero va tu máscara de oxígeno. liderazgo">
           <div class="deck-cover" aria-hidden="true" data-ui><div class="lam lam-fotoportada deck-vuelo" data-n="1"><img class="lam-fondo" src="/img/presentaciones/planes-portada.jpg" alt="" loading="lazy"><div class="lam-in">    <img class="lam-logo" src="/img/cenit-logo-blanco.svg" alt="" width="601" height="240" loading="lazy">
     <div class="fp-tx"><h3 class="lam-t">Planes, Airports and Life</h3><p class="lam-x">Ten lessons from twenty years in the air</p></div>
     <p class="lam-autor">Isidro Huerta · Cenit Comunicaciones</p></div></div></div>
@@ -171,10 +180,109 @@
           </div>
         </a>
     </div>
-    <p class="vacio" id="vacio" hidden>No encontramos slides con esa búsqueda. <a href="/presentaciones/">Ver todas</a></p>
   </div>
 </section>
 
+<!-- DOCUMENTOS -->
+<section class="cat cat-docs" id="documentos" aria-labelledby="t-docs">
+  <div class="wrap">
+    <div class="cat-sec-cab"><h2 id="t-docs">Documentos</h2><p>Artículos e historias escritos por Isidro. Para leer con calma.</p></div>
+    <div class="doc-grid" id="docGrid">
+        <a class="cat-card doc-card" href="/documentos/empoderamiento/" data-tipo="documentos" data-tema="Liderazgo" data-texto="empoderamiento el camino más directo para alcanzar los objetivos de un equipo de trabajo. liderazgo [&quot;cita&quot;, &quot;“la confianza es un valor que engrandece no solo al que la recibe, sino al que la concede”.&quot;, &quot;isidro huerta&quot;] [&quot;p&quot;, &quot;en una época en que las estructuras verticales prueban una y otra vez su poca eficiencia en los resultados, las estructuras horizontales que giran alrededor de la pieza más importante de la ecuación “el cliente” logran una mejor comunicación con el consumidor y por ende alcanzan más fácil y rápidamente el resultado de un cliente informado y satisfecho, lo cual se traduc">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-navy">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 01</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><path d="M140 18l26 30-26 44-26-44z"/><path d="M140 18v74M114 48h52"/><path class="a-l" d="M140 92c-6 10 8 14 0 24s8 14 0 24"/><path class="a-l" d="M134 104l12 4M134 124l12 4"/><path d="M140 92Q92 112 30 142"/><circle class="a" cx="30" cy="142" r="4"/></svg>
+  <div class="cu-tx"><h3 class="cu-t">Empoderamiento</h3><p class="cu-sub">El camino más directo para alcanzar los objetivos de un Equipo de trabajo.</p></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Liderazgo · 2014</span></div>
+</div></div>
+          <div class="txt">
+            <h2>Empoderamiento</h2>
+            <p class="res">En una época en que las estructuras verticales prueban una y otra vez su poca eficiencia en los resultados, las estructuras horizontales que giran…</p>
+            <p class="meta"><b class="deck-cat">Liderazgo</b> · 3 páginas · 1 min de lectura</p>
+          </div>
+        </a>
+        <a class="cat-card doc-card" href="/documentos/actitud-positiva/" data-tipo="documentos" data-tema="Bienestar" data-texto="actitud positiva  bienestar [&quot;p&quot;, &quot;el hombre es el único ser vivo racional que se comunica a través de un idioma, lengua, dialecto, pero además posee una cualidad mágica que se llama actitud. si bien la actitud es un estado mental influido por un estado de ánimo, el hombre tiene la capacidad de influir y lograr una actitud positiva a través de la conciencia.&quot;] [&quot;destacado&quot;, &quot;anthony robbins dice “no son los eventos los que nos moldean, sino la interpretación que hacemos de estos eventos”.&quot;] [&quot;pregunta&quot;, &quot;¿qué debemos hacer par lograr una actitud positiva?&quot;] [&quot;p&quot;, &quot;debemos cambiar nuestros para">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-crema">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 02</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><path d="M20 124h160"/><path d="M52 124a48 48 0 0 1 96 0"/><path d="M100 64V52M64 80l-8-8M136 80l8-8M44 106H32M156 106h12"/><circle class="a" cx="100" cy="86" r="6"/><path d="M100 93v20M100 113l-7 11M100 113l7 11M100 98l-12-12M100 98l12-12"/></svg>
+  <div class="cu-tx"><h3 class="cu-t">Actitud positiva</h3></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Bienestar · 2014</span></div>
+</div></div>
+          <div class="txt">
+            <h2>Actitud positiva</h2>
+            <p class="res">El hombre es el único ser vivo racional que se comunica a través de un idioma, lengua, dialecto, pero además posee una cualidad mágica que se llama…</p>
+            <p class="meta"><b class="deck-cat">Bienestar</b> · 2 páginas · 2 min de lectura</p>
+          </div>
+        </a>
+        <a class="cat-card doc-card" href="/documentos/el-factor-jarrito-de-tlaquepaque/" data-tipo="documentos" data-tema="Servicio" data-texto="el factor jarrito de tlaquepaque  servicio [&quot;definicion&quot;, &quot;los jarritos de tlaquepaque son una artesanía originaria del municipio de tlaquepaque en el estado de jalisco, méxico, a la que se le atribuían características de fragilidad, por lo que a las personas que se ofendían con facilidad, hipersensibles y “sentidas” se les llamaba de esta forma.&quot;] [&quot;p&quot;, &quot;algunos años antes del ataque a las torres gemelas en nueva york, cuando los negocios marchaban bien y a pesar de la competencia había ganancias para la mayoría de las empresas, los empleados gozaban otra escala de beneficios, y podíamos viaj">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-oro">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 03</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="96" cy="44" rx="38" ry="8"/><path d="M58 44c-6 30-2 66 22 80h32c24-14 28-50 22-80"/><path d="M134 58c26-2 30 38-2 44"/><path d="M74 82a6 6 0 1 0 12 0a6 6 0 1 0-12 0M106 82a6 6 0 1 0 12 0a6 6 0 1 0-12 0M62 66h68" /><path class="a-l" d="M84 44l7 14-6 8 9 14-4 10"/></svg>
+  <div class="cu-tx"><h3 class="cu-t">El factor jarrito de Tlaquepaque</h3></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Servicio · 2014</span></div>
+</div></div>
+          <div class="txt">
+            <h2>El factor jarrito de Tlaquepaque</h2>
+            <p class="res">Los Jarritos de Tlaquepaque son una artesanía originaria del Municipio de Tlaquepaque en el Estado de Jalisco, México, a la que se le atribuían…</p>
+            <p class="meta"><b class="deck-cat">Servicio</b> · 4 páginas · 5 min de lectura</p>
+          </div>
+        </a>
+        <a class="cat-card doc-card" href="/documentos/comunicacion-no-verbal-en-una-entrevista/" data-tipo="documentos" data-tema="Imagen" data-texto="comunicación no verbal en una entrevista de trabajo. imagen [&quot;fuente&quot;, [&quot;historia de mario garcía&quot;, &quot;extraída del libro cimientos para el desarrollo personal. una guía para el ejecutivo&quot;, &quot;autor: isidro huerta pérez&quot;, &quot;antonio octavio colmenares y vargas, editor&quot;]] [&quot;p&quot;, &quot;mario garcía camina con una buena postura, como si de la coronilla de su cabeza tuviera un hilo imaginario de donde pendiera, camina rápido, lo cual proyecta importancia, confianza y felicidad, se dirige a un restaurante, asiste a un desayuno con algunos amigos, siempre tiene presente la importancia de la respiración, así que">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-navy">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 04</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><rect x="46" y="62" width="104" height="42" rx="3"/><rect x="84" y="28" width="32" height="24" rx="7"/><rect class="a-l" x="160" y="69" width="24" height="30" rx="7"/><path class="pt" d="M100 52v32h60"/><path class="a-l" d="M100 76h8v8"/><path d="M58 118h80"/></svg>
+  <div class="cu-tx"><h3 class="cu-t">Comunicación no verbal</h3><p class="cu-sub">En una entrevista de trabajo.</p></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Imagen · 2014</span></div>
+</div></div>
+          <div class="txt">
+            <h2>Comunicación no verbal</h2>
+            <p class="res">Mario García camina con una buena postura, como si de la coronilla de su cabeza tuviera un hilo imaginario de donde pendiera, camina rápido, lo cual…</p>
+            <p class="meta"><b class="deck-cat">Imagen</b> · 3 páginas · 4 min de lectura</p>
+          </div>
+        </a>
+        <a class="cat-card doc-card" href="/documentos/cuantas-inteligencias-hay/" data-tipo="documentos" data-tema="Aprendizaje" data-texto="¿cuántas inteligencias hay?  aprendizaje [&quot;p&quot;, &quot;siempre me sentí atraído por las bandas de guerra durante los desfiles escolares veía con admiración a sus integrantes con uniformes limpios, perfectamente planchados, el bronce de los tambores relucientes y sus cornetas afinadas ejecutando el paso redoblado.&quot;] [&quot;p&quot;, &quot;ya en segundo de secundaria tuve el primer acercamiento con la banda de guerra, con sus integrantes y en si con los instrumentos, por primera vez me coloqué un tambor, más adelante tuve mi primera oportunidad, pasando la banda por mi hombro derecho, y el tambor o “caja” como se le l">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-crema">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 05</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="72" rx="50" ry="13"/><path d="M50 72v40a50 13 0 0 0 100 0V72"/><path class="a-l" d="M54 80l12 34 12-34 12 34 12-34 12 34 12-34 12 34 8-24"/><path d="M68 28l60 36M132 28l-60 36"/><circle class="a" cx="66" cy="27" r="4"/><circle class="a" cx="134" cy="27" r="4"/></svg>
+  <div class="cu-tx"><h3 class="cu-t">¿Cuántas inteligencias hay?</h3></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Aprendizaje · 2014</span></div>
+</div></div>
+          <div class="txt">
+            <h2>¿Cuántas inteligencias hay?</h2>
+            <p class="res">Siempre me sentí atraído por las Bandas de guerra durante los desfiles escolares veía con admiración a sus integrantes con uniformes limpios…</p>
+            <p class="meta"><b class="deck-cat">Aprendizaje</b> · 3 páginas · 3 min de lectura</p>
+          </div>
+        </a>
+        <a class="cat-card doc-card" href="/documentos/te-vendes-o-te-dejas-comprar/" data-tipo="documentos" data-tema="Ventas" data-texto="¿te vendes o te dejas comprar?  ventas [&quot;p&quot;, &quot;esa es la cuestión cuando se refiere a una entrevista de trabajo o bien, en el ejercicio humano de realizar una venta, ya sea de un producto, servicio o de una idea.&quot;] [&quot;p&quot;, &quot;a lo largo de mi carrera como ejecutivo y facilitador-consultor he encontrado que el verdadero propósito de una entrevista, muchas veces no lo tenemos definido por completo.&quot;] [&quot;p&quot;, &quot;tendríamos que hacernos la pregunta ¿cuál es el objetivo claro, concreto, nítido de lo que quiero comunicar? lo mejor sobre mí, de mi producto o servicio, o la mejor idea.&quot;] [&quot;pregunta&quot;, &quot;la sigui">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-navy">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 06</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><path d="M40 52h86l34 32-34 32H40z"/><circle class="a-l" cx="140" cy="84" r="6"/><path class="a-l" d="M146 84c16 0 18-26 34-30"/><text x="80" y="98" text-anchor="middle">Yo</text></svg>
+  <div class="cu-tx"><h3 class="cu-t">¿Te Vendes o te dejas comprar?</h3></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Ventas · 2019</span></div>
+</div></div>
+          <div class="txt">
+            <h2>¿Te Vendes o te dejas comprar?</h2>
+            <p class="res">Esa es la cuestión cuando se refiere a una entrevista de trabajo o bien, en el ejercicio humano de realizar una venta, ya sea de un producto…</p>
+            <p class="meta"><b class="deck-cat">Ventas</b> · 2 páginas · 3 min de lectura</p>
+          </div>
+        </a>
+        <a class="cat-card doc-card" href="/documentos/el-boton-azul/" data-tipo="documentos" data-tema="Liderazgo" data-texto="el botón azul  liderazgo [&quot;p&quot;, &quot;durante una plática relativamente reciente con un amigo, generalista de una planta maquiladora, me compartió un relato sobre don sixto, quien era operador de la fábrica desde hacía 6 años.&quot;] [&quot;p&quot;, &quot;don sixto se acercó a mi amigo y le preguntó si alguna vez podría ver el producto terminado , ya que su trabajo consistía en poner un botón azul durante su jornada, lo cual lo había venido haciendo desde 2015.&quot;] [&quot;p&quot;, &quot;mi amigo lo escuchó atento, quizás un poco sorprendido, pero le aseguró que haría las gestiones necesarias para que conociera el producto terminado, y ">
+          <div class="doc-cover" aria-hidden="true"><div class="cuaderno t-crema c-azul">
+  <div class="cu-top"><span>Bitácora de altura</span><span>N.º 07</span></div>
+  <svg class="cu-ilus" viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="116" rx="62" ry="16"/><path d="M38 116v8a62 16 0 0 0 124 0v-8"/><path class="azul-o" d="M60 88v16a40 12 0 0 0 80 0V88z"/><ellipse class="azul" cx="100" cy="88" rx="40" ry="12"/><ellipse class="brillo" cx="88" cy="85" rx="14" ry="3.5"/></svg>
+  <div class="cu-tx"><h3 class="cu-t">El Botón Azul</h3></div>
+  <div class="cu-pie"><span>Isidro Huerta</span><span>Liderazgo · 2021</span></div>
+</div></div>
+          <div class="txt">
+            <h2>El Botón Azul</h2>
+            <p class="res">Durante una plática relativamente reciente con un amigo, generalista de una planta maquiladora, me compartió un relato sobre Don Sixto, quien era…</p>
+            <p class="meta"><b class="deck-cat">Liderazgo</b> · 1 página · 2 min de lectura</p>
+          </div>
+        </a>
+    </div>
+  </div>
+</section>
+<!-- /DOCUMENTOS -->
 
 </main>
 
@@ -185,7 +293,7 @@
       <a class="pie-logo" href="/" aria-label="Cenit Comunicaciones"><img src="/img/cenit-logo-blanco.svg" alt="Cenit Comunicaciones" width="601" height="240" loading="lazy"></a>
       <div class="cols">
         <div><b>Trabaja con Cenit</b><a href="/#formas">Mentoría ejecutiva</a><a href="/#resolver">Mini mentorías</a><a href="/#cursos">Cursos</a><a href="/#empresas">Empresas y conferencias</a></div>
-        <div><b>Contenido</b><a href="/presentaciones/">Slides</a><a href="/#redes">Redes sociales</a><a href="/#mentores">Mentores</a></div>
+        <div><b>Contenido</b><a href="/presentaciones/?tipo=slides">Slides</a><a href="/presentaciones/?tipo=documentos">Documentos</a><a href="/#redes">Redes sociales</a><a href="/#mentores">Mentores</a></div>
         <div><b>Cuenta</b><a href="/#contacto" data-interes="Ser mentor Cenit">Ser mentor Cenit</a><a href="/privacidad/">Aviso de privacidad</a></div>
       </div>
     </div>
@@ -196,29 +304,33 @@
 <script src="/js/cenit.js?v=6ZfvreAUX_l-q579YPf9SDGw4Pp0Y4RIh1-Ma4n7p5k"></script>
 
 <script>
-  // Filtro al instante (sin recargar). La URL se actualiza para poder compartir el resultado.
+  // Filtro al instante (sin recargar): tipo (slides o documentos), tema y búsqueda. La URL se actualiza para compartir.
   (function () {
     var form = document.getElementById('filtros'), q = document.getElementById('q');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.cat-card')), chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-    var vacio = document.getElementById('vacio');
-    var tema = (chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })[0] || {}).dataset || { tema: '' };
-    tema = tema.tema || '';
-    var ini = new URLSearchParams(location.search); if (ini.get('tema') !== null) tema = ini.get('tema'); if (ini.get('q')) q.value = ini.get('q');
-    function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.cat-card'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip')), tipos = Array.prototype.slice.call(document.querySelectorAll('.tipo'));
+    var secs = Array.prototype.slice.call(document.querySelectorAll('.cat-slides, .cat-docs'));
+    var vacio = document.getElementById('vacio'), tema = '', tipo = '';
+    var ini = new URLSearchParams(location.search);
+    if (ini.get('tema')) tema = ini.get('tema'); if (ini.get('tipo')) tipo = ini.get('tipo'); if (ini.get('q')) q.value = ini.get('q');
+    function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     function aplicar() {
       var t = norm(q.value.trim()), n = 0;
       cards.forEach(function (c, i) {
-        var ok = (!tema || c.dataset.tema === tema) && (!t || norm(c.dataset.texto).indexOf(t) >= 0);
+        var ok = (!tipo || c.dataset.tipo === tipo) && (!tema || c.dataset.tema === tema) && (!t || norm(c.dataset.texto).indexOf(t) >= 0);
         c.hidden = !ok; if (ok) n++;
-        c.classList.toggle('feat', i === 0 && ok && !tema && !t);
+        if (c.dataset.tipo === 'slides') c.classList.toggle('feat', i === 0 && ok && !tema && !t);
       });
+      secs.forEach(function (s) { s.hidden = !s.querySelector('.cat-card:not([hidden])'); });
       vacio.hidden = n > 0;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.tema === tema)); });
+      tipos.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.tipo === tipo)); });
       var u = new URL(location.href); u.search = '';
-      if (tema) u.searchParams.set('tema', tema); if (q.value.trim()) u.searchParams.set('q', q.value.trim());
+      if (tipo) u.searchParams.set('tipo', tipo); if (tema) u.searchParams.set('tema', tema); if (q.value.trim()) u.searchParams.set('q', q.value.trim());
       history.replaceState(null, '', u);
     }
     chips.forEach(function (c) { c.addEventListener('click', function (e) { e.preventDefault(); tema = c.dataset.tema; aplicar(); }); });
+    tipos.forEach(function (c) { c.addEventListener('click', function (e) { e.preventDefault(); tipo = c.dataset.tipo; aplicar(); }); });
     q.addEventListener('input', aplicar);
     form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); q.blur(); });
     if (location.search) aplicar();
