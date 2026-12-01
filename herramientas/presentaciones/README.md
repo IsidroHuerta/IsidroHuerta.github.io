@@ -13,8 +13,8 @@ python3 herramientas/presentaciones/generar.py . herramientas/presentaciones/dec
 python3 herramientas/presentaciones/catalogo.py . herramientas/presentaciones/decks/planes.py
 ```
 
-Tipos de lámina: fotoportada, pase, mitad, fotodato, sobre, cierre, idea, pregunta, dato, curva, red, capas, triada, roles, linea, especie, especies, cifras, lista, ciclo, escalera, onda, respira.
+Tipos de lámina: fotoportada, pase, mitad, fotodato, sobre, cierre, idea, pregunta, dato, curva, red, capas, triada, roles, linea, especie, especies, cifras, lista, ciclo, escalera, onda, respira, escena, ficha, versus.
 Los estilos están en `css/cenit.css` (sección "PRESENTACIONES REDISEÑADAS").
 
-Hechas: Planes, Airports and Life · Crecimiento compuesto · Trabajo en equipo · Acercamiento en comunicación · Una historia del universo · Respiración y ondas cerebrales.
-Pendientes: Cliente interno (41) · Administración del tiempo (38).
+Hechas: Planes, Airports and Life · Crecimiento compuesto · Trabajo en equipo · Acercamiento en comunicación · Una historia del universo · Respiración y ondas cerebrales · Cliente interno.
+Pendientes: Administración del tiempo (38).

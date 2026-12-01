@@ -52,10 +52,10 @@ def lamina(l, n, total):
     if t == 'mitad':
         cuerpo = f'''<img class="mitad-img" src="{l['img']}" alt="" loading="lazy">
     <div class="mitad-tx">
-      <p class="pase-et">Lesson {l['leccion']:02d} / {l['de']:02d}</p>
+      <p class="pase-et">{f"Lesson {l['leccion']:02d} / {l['de']:02d}" if 'leccion' in l else l.get('etiqueta', '')}</p>
       <h3 class="lam-t">{l['titulo']}</h3>
       <p class="lam-x">{l['texto']}</p>
-      {ruta(l['leccion'], l['de'])}
+      {ruta(l['leccion'], l['de']) if 'leccion' in l else ''}
     </div>
     {pie(n, total)}'''
         return f'<div class="lam lam-mitad {D["clase"]}" data-n="{n}">{locals().get('fondo', '')}<div class="lam-in">{cuerpo}</div></div>'
@@ -186,7 +186,7 @@ def lamina(l, n, total):
     {pie(n, total)}'''
         return f'<div class="lam lam-cifras {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
     if t == 'lista':
-        items = ''.join(f'<li>{it}</li>' for it in l['puntos'])
+        items = ''.join(f'<li><span>{it}</span></li>' for it in l['puntos'])
         cuerpo = f'''<div class="red-tx"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3>{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}</div>
     <ul class="lista">{items}</ul>
     {pie(n, total)}'''
@@ -253,6 +253,32 @@ def lamina(l, n, total):
     {pie(n, total)}'''
         l.setdefault('texto', ', '.join(f'{nom}: {tt} tiempos' for nom, tt in fases))
         return f'<div class="lam lam-respira {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'escena':
+        # Escena de guion: encabezado de lugar y hora, narración y, si hay, un diálogo
+        dial = f'<blockquote class="dialogo"><cite>{l["quien"]}</cite>{l["dialogo"]}</blockquote>' if l.get('dialogo') else ''
+        cuerpo = f"""<p class="escena-enc"><span>{l.get('cap', '')}</span>{l['lugar']}</p>
+    {f'<h3 class="lam-t">{l["titulo"]}</h3>' if l.get('titulo') else ''}{f'<p class="lam-x">{l["texto"]}</p>' if l.get('texto') else ''}{dial}
+    {pie(n, total, True)}"""
+        if l.get('dialogo'): l.setdefault('texto', l['dialogo'])
+        return f'<div class="lam lam-escena {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'ficha':
+        campos = ''.join(f'<div class="campo"><span>{k}</span><b>{v}</b></div>' for k, v in l['campos'])
+        sil = '<div class="silueta" aria-hidden="true"><svg viewBox="0 0 100 120"><circle cx="50" cy="38" r="22"/><path d="M8 120c0-30 18-48 42-48s42 18 42 48z"/></svg><span>?</span></div>' if l.get('silueta') else ''
+        sello = f'<span class="sello">{l["sello"]}</span>' if l.get('sello') else ''
+        cuerpo = f"""<div class="ficha{' con-sil' if sil else ''}">
+      {sil}<div class="ficha-main"><p class="sobre-et">{l.get('etiqueta', '')}</p><h3 class="lam-t">{l['titulo']}</h3><div class="campos">{campos}</div></div>{sello}
+    </div>
+    {pie(n, total)}"""
+        l.setdefault('texto', ' · '.join(f'{k}: {v}' for k, v in l['campos']))
+        return f'<div class="lam lam-ficha {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
+    if t == 'versus':
+        a_, b_ = l['lados']
+        cuerpo = f"""<div class="vs-lado"><p class="sobre-et">{a_['etiqueta']}</p><h3 class="lam-t">{a_['titulo']}</h3><p class="lam-x">{a_['texto']}</p></div>
+    <span class="vs-centro">vs</span>
+    <div class="vs-lado claro"><p class="sobre-et">{b_['etiqueta']}</p><h3 class="lam-t">{b_['titulo']}</h3><p class="lam-x">{b_['texto']}</p></div>
+    {pie(n, total)}"""
+        l.setdefault('titulo', a_['titulo'] + ' vs ' + b_['titulo']); l.setdefault('texto', a_['texto'] + ' ' + b_['texto'])
+        return f'<div class="lam lam-versus {D["clase"]}" data-n="{n}"><div class="lam-in">{cuerpo}</div></div>'
     raise ValueError(t)
 
 
