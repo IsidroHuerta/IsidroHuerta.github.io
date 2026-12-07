@@ -1539,3 +1539,4 @@ body.con-repro { padding-bottom: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .album-play, .album { transition: none; } }
 @media (max-width: 720px) { .albums-fila { scroll-padding-inline: 16px; } }
+.h-av.h-av-cenit { background: var(--navy); } .h-av.h-av-cenit img { object-fit: contain; padding: 6px; }
