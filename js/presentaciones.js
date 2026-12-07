@@ -65,7 +65,7 @@
 
   var comp = document.getElementById('compartir');
   if (comp) comp.addEventListener('click', function () {
-    var d = { title: comp.dataset.titulo, url: comp.dataset.url };
+    var d = { title: comp.dataset.titulo, url: new URL(comp.dataset.url, location.href).href };
     if (navigator.share) { navigator.share(d).catch(function () { }); return; }
     navigator.clipboard.writeText(d.url).then(function () { comp.textContent = 'Enlace copiado'; setTimeout(function () { comp.textContent = 'Compartir'; }, 1800); });
   });

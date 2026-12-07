@@ -168,7 +168,7 @@ for d in DOCS:
   (function () {{
     var b = document.getElementById('compartir'); if (!b) return;
     b.addEventListener('click', function () {{
-      var d = {{ title: b.dataset.titulo, url: b.dataset.url }};
+      var d = {{ title: b.dataset.titulo, url: new URL(b.dataset.url, location.href).href }};
       if (navigator.share) {{ navigator.share(d).catch(function () {{ }}); return; }}
       navigator.clipboard.writeText(d.url).then(function () {{ b.textContent = 'Enlace copiado'; setTimeout(function () {{ b.textContent = 'Compartir'; }}, 1800); }});
     }});
